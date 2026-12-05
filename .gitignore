@@ -1,0 +1,16 @@
+# Java / Spring Boot
+backend/target/
+backend/application-local.properties
+backend/*.log
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Environment & IDE
+.env
+*.local.properties
+.postman/
+.DS_Store
+Thumbs.db

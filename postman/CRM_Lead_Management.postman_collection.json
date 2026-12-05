@@ -1,0 +1,354 @@
+{
+  "info": {
+    "name": "CRM & Sales Lead Management API",
+    "description": "Complete REST API collection for Customer Relationship and Sales Lead Management System (Spring Boot + MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/dashboard"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "GET All Companies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/companies"
+          }
+        },
+        {
+          "name": "GET Company By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/companies/1"
+          }
+        },
+        {
+          "name": "POST Create Company",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"NovaCloud Systems\",\n  \"industry\": \"Cloud Computing\",\n  \"website\": \"https://novacloud.example.com\",\n  \"city\": \"Pune\",\n  \"phone\": \"020-44556677\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/companies"
+          }
+        },
+        {
+          "name": "PUT Update Company",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyName\": \"NovaCloud Systems\",\n  \"industry\": \"Enterprise SaaS\",\n  \"website\": \"https://novacloud.example.com\",\n  \"city\": \"Bengaluru\",\n  \"phone\": \"080-44556677\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/companies/6"
+          }
+        },
+        {
+          "name": "PATCH Deactivate Company Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"INACTIVE\"\n}"
+            },
+            "url": "{{baseUrl}}/api/companies/6/status"
+          }
+        },
+        {
+          "name": "DELETE Blocked Company (Has Child Records - 409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/companies/1"
+          }
+        },
+        {
+          "name": "DELETE Unreferenced Company (200)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/companies/5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "GET All Contacts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/contacts"
+          }
+        },
+        {
+          "name": "POST Create Contact",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": 1,\n  \"firstName\": \"Meera\",\n  \"lastName\": \"Iyer\",\n  \"designation\": \"Head of Product\",\n  \"email\": \"meera.iyer@apextech.example.com\",\n  \"phone\": \"9845077889\"\n}"
+            },
+            "url": "{{baseUrl}}/api/contacts"
+          }
+        },
+        {
+          "name": "POST Invalid Contact Email (400 Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": 1,\n  \"firstName\": \"Test\",\n  \"lastName\": \"User\",\n  \"designation\": \"Analyst\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"9845077889\"\n}"
+            },
+            "url": "{{baseUrl}}/api/contacts"
+          }
+        },
+        {
+          "name": "PUT Update Contact",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"companyId\": 1,\n  \"firstName\": \"Aarav\",\n  \"lastName\": \"Sharma\",\n  \"designation\": \"SVP Engineering\",\n  \"email\": \"aarav.sharma@apextech.example.com\",\n  \"phone\": \"9845011223\"\n}"
+            },
+            "url": "{{baseUrl}}/api/contacts/1"
+          }
+        },
+        {
+          "name": "DELETE Unreferenced Contact",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/contacts/6"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "GET All Leads",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/leads"
+          }
+        },
+        {
+          "name": "GET Lead By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/leads/1"
+          }
+        },
+        {
+          "name": "POST Create Lead",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadSource\": \"Website\",\n  \"companyId\": 1,\n  \"contactId\": 2,\n  \"assignedTo\": \"Varshith Kumar\",\n  \"createdDate\": \"2026-12-05\",\n  \"status\": \"NEW\",\n  \"rating\": \"HOT\",\n  \"notes\": \"Inbound inquiry from enterprise pricing page.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/leads"
+          }
+        },
+        {
+          "name": "PUT Update Lead",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadSource\": \"LinkedIn\",\n  \"companyId\": 3,\n  \"contactId\": 4,\n  \"assignedTo\": \"Varshith Kumar\",\n  \"createdDate\": \"2026-11-20\",\n  \"status\": \"QUALIFIED\",\n  \"rating\": \"HOT\",\n  \"notes\": \"Qualified after technical architecture review.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/leads/3"
+          }
+        },
+        {
+          "name": "PATCH Lead Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"QUALIFIED\"\n}"
+            },
+            "url": "{{baseUrl}}/api/leads/4/status"
+          }
+        },
+        {
+          "name": "DELETE Lead (Blocked if Activities/Opportunities Exist)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/leads/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "item": [
+        {
+          "name": "GET All Activities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/activities"
+          }
+        },
+        {
+          "name": "POST Create Activity",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": 3,\n  \"activityType\": \"FOLLOW_UP\",\n  \"subject\": \"Send revised proposal deck\",\n  \"dueDate\": \"2026-12-10T11:00:00\",\n  \"notes\": \"Include annual discount tier.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/activities"
+          }
+        },
+        {
+          "name": "PATCH Complete Activity",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"outcome\": \"Proposal Accepted for Review\",\n  \"notes\": \"Client requested final contract next week.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/activities/4/complete"
+          }
+        },
+        {
+          "name": "DELETE Activity",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/activities/7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Opportunities",
+      "item": [
+        {
+          "name": "GET All Opportunities",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/opportunities"
+          }
+        },
+        {
+          "name": "POST Create Opportunity",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": 1,\n  \"opportunityName\": \"Apex Security Compliance Add-on\",\n  \"estimatedValue\": 125000.00,\n  \"expectedCloseDate\": \"2027-01-30\",\n  \"stage\": \"PROPOSAL\",\n  \"probability\": 60\n}"
+            },
+            "url": "{{baseUrl}}/api/opportunities"
+          }
+        },
+        {
+          "name": "POST Negative Opportunity Value (400 Validation Error)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": 1,\n  \"opportunityName\": \"Invalid Deal\",\n  \"estimatedValue\": -5000.00,\n  \"expectedCloseDate\": \"2027-01-30\",\n  \"stage\": \"DISCOVERY\",\n  \"probability\": 25\n}"
+            },
+            "url": "{{baseUrl}}/api/opportunities"
+          }
+        },
+        {
+          "name": "PUT Update Opportunity",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": 1,\n  \"opportunityName\": \"Apex Enterprise CRM Rollout\",\n  \"estimatedValue\": 520000.00,\n  \"expectedCloseDate\": \"2026-12-22\",\n  \"stage\": \"NEGOTIATION\",\n  \"probability\": 85\n}"
+            },
+            "url": "{{baseUrl}}/api/opportunities/1"
+          }
+        },
+        {
+          "name": "DELETE Opportunity",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/opportunities/5"
+          }
+        }
+      ]
+    }
+  ]
+}

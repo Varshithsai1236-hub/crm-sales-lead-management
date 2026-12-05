@@ -1,0 +1,5 @@
+# Copy this file to application-local.properties (never commit real passwords)
+# DB_URL=jdbc:mysql://127.0.0.1:3306/crm_lead_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+# DB_USERNAME=root
+# DB_PASSWORD=your_mysql_password_here
+spring.datasource.password=your_mysql_password_here
